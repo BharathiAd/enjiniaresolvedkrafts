@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERK Team</title>
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ERK Team">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('erk_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<style>
+  :root{
+    --navy:#1F3A5F; --blue:#C99A00; --bg:#F3F5F9; --card:#FFFFFF; --ink:#1B2433; --muted:#667085;
+    --line:#E2E7EF; --free:#2E9E5B; --free-l:#CFEEDB; --part:#E9F6EE; --no:#C0392B; --no-l:#FBE4E2;
+    --amber:#B7791F; --amber-l:#FDF1DC; --sel:#2E9E5B;
+    --navyink:#8A6500; --head:#F7F9FC; --input:#cfd6e1; --slotb:#d7dee8; --slotink:#344054; --hover:#c9d2df;
+    --focus:#F3E3A0; --gridline:#edf0f4; --partc:#9ED8B5; --noA:#fbe4e2; --noB:#fdf2f1; --chip:#EEF1F5;
+    --bestbg:#FFFBEA; --bestb:#F3E3A0; --okink:#1d6b3d; --warnb:#f0c5c0; --veil:rgba(243,245,249,.55); --spin:#cdd6e3;
+    --meetbg:#FFF8EC; --meetb:#F3DDB3; --meetd:#EBD3A6; --clashbg:#FFF4E5; --clashb:#F5C98B; --clashink:#7A4B00;
+    --accent:#FFCC15; --onaccent:#111111; --toast:#1F2937;
+  }
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --navy:#2B5B94; --blue:#FFCC15; --bg:#0F1115; --card:#181B21; --ink:#E6E9EE; --muted:#9AA3AF;
+    --line:#2A2F38; --free:#2FA563; --free-l:#1E3A2A; --part:#17291F; --no:#F2735F; --no-l:#3A1F1C;
+    --amber:#E3A34A; --amber-l:#3A2D16; --sel:#2FA563;
+    --navyink:#FFD84D; --head:#1F232B; --input:#3A404B; --slotb:#323844; --slotink:#D0D5DD; --hover:#4A5260;
+    --focus:#6B5A1A; --gridline:#262B33; --partc:#2F6E4A; --noA:#3A2020; --noB:#2A1B1B; --chip:#262B33;
+    --bestbg:#1E1F22; --bestb:#4A4220; --okink:#7FD9A3; --warnb:#6A2E28; --veil:rgba(15,17,21,.6); --spin:#3A404B;
+    --meetbg:#2A2416; --meetb:#4A3D1E; --meetd:#4A3D1E; --clashbg:#33250F; --clashb:#6B4E1C; --clashink:#F3C77A;
+    --accent:#FFCC15; --onaccent:#111111; --toast:#2A2F38;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{background:#000;color:#fff;padding:14px 16px 0}
+  .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1080px;margin:0 auto}
+  .brand{font-weight:700;font-size:18px;letter-spacing:.2px;margin-right:auto}
+  .brand small{display:block;font-weight:400;font-size:12px;opacity:.75}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{height:34px;width:auto;display:block;flex:none}
+  .brand .bname{line-height:1.2;min-width:0}
+  .brand .cname{display:block;font-family:"Helvetica World","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:.2px}
+  @media (max-width:520px){ .top{flex-wrap:nowrap;gap:8px} .brand{gap:8px;font-size:16px;min-width:0;overflow:hidden} .brand .logo{height:26px} .brand .bname{white-space:nowrap} .brand .cname{white-space:normal;font-size:14px;line-height:1.15} .brand small{overflow:hidden;text-overflow:ellipsis} .top .who{flex:none;font-size:0} .top .who select{max-width:132px;padding:6px 6px;font-size:13px} .top .theme button{width:19px;height:18px;font-size:11px} .top{gap:6px} .datebar input[type=date]{max-width:150px} }
+  .who{display:flex;align-items:center;gap:8px;font-size:13px}
+  .who select{background:var(--card);border:0;border-radius:8px;padding:7px 10px;font:inherit;font-size:14px;font-weight:600;color:var(--navyink)}
+  nav{display:flex;gap:4px;max-width:1080px;margin:12px auto 0}
+  nav button{background:transparent;border:0;color:#cfd9e8;font:inherit;font-weight:600;padding:10px 14px;
+    border-radius:10px 10px 0 0;cursor:pointer}
+  nav button.on{background:var(--bg);color:var(--navyink)}
+  main{max-width:1080px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  .card h2{margin:0 0 4px;font-size:16px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .so{color:#cfd9e8;margin-left:8px;text-decoration:underline;font-size:11px}
+  .login{max-width:440px;margin:28px auto}
+  .login input{width:100%;box-sizing:border-box}
+  #lgCode{font-size:24px;letter-spacing:8px;text-align:center}
+  .lgerr{color:var(--no);margin:10px 0 0;font-size:14px}
+  .spacer{flex:1}
+  button.b{font:inherit;font-weight:600;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    padding:8px 12px;cursor:pointer}
+  button.b:hover{border-color:var(--hover)}
+  button.b.pri{background:var(--free);border-color:var(--free);color:#fff}
+  button.b.navy{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+  button.b.warn{color:var(--no);border-color:var(--warnb)}
+  button.b.ghost{border-color:transparent;background:transparent;color:var(--muted);padding:8px 6px}
+  button.b:disabled{opacity:.5;cursor:not-allowed}
+  button.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer}
+  button.chip:hover{border-color:var(--blue);color:var(--navyink)}
+  input,select,textarea{font:inherit;border:1px solid var(--input);border-radius:9px;padding:8px 10px;background:var(--card);color:var(--ink);min-width:0}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--focus);border-color:var(--blue)}
+  label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+  label.f > *{font-weight:400;font-size:15px;color:var(--ink)}
+  .datebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .datebar .label{font-weight:700;font-size:17px;margin-right:6px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+  .seg button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;padding:7px 11px;cursor:pointer;color:var(--muted)}
+  .seg button.on{background:var(--accent);color:var(--onaccent)}
+  /* my grid */
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;user-select:none;touch-action:pan-y;margin:12px 0}
+  .slot{border:1px solid var(--slotb);border-radius:8px;padding:9px 0;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;
+    cursor:pointer;background:var(--card);color:var(--slotink)}
+  .slot.hour{font-weight:700}
+  .slot.on{background:var(--sel);border-color:var(--sel);color:#fff}
+  .slot:hover{border-color:var(--free)}
+  .summary{font-size:14px;margin:4px 0 12px;min-height:21px}
+  .summary b{color:var(--free)}
+  .status{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+  .st-free{background:var(--free-l);color:var(--okink)}
+  .st-no{background:var(--no-l);color:var(--no)}
+  .st-none{background:var(--chip);color:var(--muted)}
+  .st-dirty{background:var(--amber-l);color:var(--amber)}
+  .addrange{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .addrange select{padding:5px 8px;font-size:13px}
+  /* team table */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  table.team{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:12px}
+  table.team th,table.team td{padding:0;text-align:center;border-bottom:1px solid var(--line)}
+  table.team thead th{background:var(--head);color:var(--muted);font-weight:600;padding:6px 0;position:sticky;top:0}
+  table.team th.name,table.team td.name{text-align:left;padding:8px 10px;white-space:nowrap;position:sticky;left:0;background:var(--card);
+    z-index:1;font-size:13px;font-weight:600;min-width:128px;border-right:1px solid var(--line)}
+  table.team thead th.name{background:var(--head)}
+  table.team td.cell{height:34px;min-width:13px}
+  table.team td.cell.h{border-left:1px solid var(--gridline)}
+  td.cell.full{background:var(--free)}
+  td.cell.part{background:var(--partc)}
+  tr.no td.cell{background:repeating-linear-gradient(135deg,var(--noA) 0 6px,var(--noB) 6px 12px)}
+  tr.me td.name{color:var(--navyink)}
+  tr.me td.name::after{content:" (you)";color:var(--muted);font-weight:400}
+  td.tot{padding:0 10px;font-weight:700;white-space:nowrap;min-width:92px}
+  tr.count td{background:var(--head);color:var(--muted);font-weight:700;height:26px}
+  tr.count td.all{background:var(--accent);color:var(--onaccent)}
+  td.nowcol{box-shadow:inset 2px 0 0 var(--no)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+  .best{background:var(--bestbg);border:1px solid var(--bestb);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+  .freenow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;font-size:13px;align-items:center}
+  .pill{background:var(--free-l);color:var(--okink);border-radius:999px;padding:3px 10px;font-weight:600}
+  /* log */
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .span2{grid-column:span 2}
+  .hrs{font-size:22px;font-weight:700;color:var(--navyink)}
+  .stats{display:flex;gap:12px;margin-bottom:12px}
+  .stat{flex:1;background:var(--head);border-radius:10px;padding:10px 12px}
+  .stat b{display:block;font-size:20px;color:var(--navyink)}
+  .stat span{font-size:12px;color:var(--muted)}
+  ul.logs{list-style:none;margin:0;padding:0}
+  ul.logs li{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px}
+  ul.logs li:first-child{border-top:0}
+  .ld{min-width:58px;font-size:12px;color:var(--muted);line-height:1.3}
+  .ld b{display:block;color:var(--ink);font-size:13px}
+  .lt{flex:1;min-width:0}
+  .lt .t{font-weight:600;overflow-wrap:anywhere}
+  .lt .m{font-size:12px;color:var(--muted)}
+  .lh{font-weight:700;color:var(--navyink);white-space:nowrap}
+  .empty{color:var(--muted);font-size:14px;padding:8px 0}
+  .prio{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--head);color:var(--muted)}
+  .prio.High{background:var(--no-l);color:var(--no)}
+  .pbar{height:4px;border-radius:2px;background:var(--head);margin-top:6px;overflow:hidden}
+  .pbar i{display:block;height:100%;background:var(--accent)}
+  .pbar.over i{background:var(--no)}
+  ul.logs li.ptask{align-items:center}
+  .twocol{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+  /* toast + overlay */
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);opacity:0;max-width:min(92vw,520px);
+    background:var(--toast);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(16,24,40,.25);
+    transition:.25s;z-index:50;font-size:14px;pointer-events:none}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  #toast.err{background:var(--no)}
+  .busy{position:fixed;inset:0;background:var(--veil);display:none;align-items:center;justify-content:center;z-index:40}
+  .busy.show{display:flex}
+  .spin{width:34px;height:34px;border:3px solid var(--spin);border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .hidden{display:none!important}
+  .theme{display:inline-flex;background:#1c1f24;border:1px solid #33383f;border-radius:999px;padding:2px;flex:none}
+  .theme button{width:24px;height:20px;border:0;border-radius:999px;background:transparent;color:#9aa3af;font-size:12px;line-height:1;cursor:pointer;padding:0}
+  .theme button.on{background:#FFCC15;color:#111}
+  /* zoho meeting */
+  .bestbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  button.b.sm{padding:6px 10px;font-size:13px}
+  .modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:flex-start;justify-content:center;padding:28px 12px;z-index:60;overflow:auto}
+  .mbox{background:var(--card);border-radius:14px;max-width:540px;width:100%;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .mbox h2{margin:0 0 4px;font-size:17px}
+  .att{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .att label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer;background:var(--card)}
+  .att label.free{border-color:var(--partc);background:var(--part)}
+  .att label small{font-weight:400;color:var(--muted)}
+  .att input{margin:0}
+  .linkbox{display:flex;gap:6px;margin:10px 0}
+  .linkbox input{flex:1;font-size:13px}
+  .mres ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+  .meets{background:var(--meetbg);border:1px solid var(--meetb);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+  .meet{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--meetd)}
+  .meet:first-of-type{border-top:0}
+  .meet .mt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--navyink)}
+  .meet .mtop{flex:1;min-width:0}
+  .meet small{display:block;color:var(--muted);font-size:12px}
+  .meet a{font-weight:600;font-size:13px;white-space:nowrap}
+  a{color:var(--navyink)}
+  .clash{background:var(--clashbg);border:1px solid var(--clashb);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:10px;color:var(--clashink)}
+  @media (max-width:760px){
+    .twocol{grid-template-columns:1fr}
+    .grid3{grid-template-columns:1fr 1fr}
+    main{padding:12px}
+    .card{padding:14px}
+  }
+  @media (max-width:420px){ .grid2,.grid3{grid-template-columns:1fr} .span2{grid-column:auto} }
+  nav button{white-space:nowrap}
+  @media (max-width:520px){ nav{overflow-x:auto;gap:2px} nav button{padding:9px 10px;font-size:14px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand"><img class="logo" alt="ERK logo" src="data:image/png;base64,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"><div class="bname"><span class="cname">Enjinia Resolved Krafts</span><small><span id="hello">Availability &amp; work log</span><a href="#" id="soLink" class="so hidden" onclick="doSignOut();return false">Sign out</a></small></div></div>
+    <div class="theme" role="group" aria-label="Theme"><button data-t="light" title="Light theme" aria-label="Light theme">☀</button><button data-t="dark" title="Dark theme" aria-label="Dark theme">☾</button></div>
+    <div class="who" style="display:none">I am
+      <select id="member" aria-label="Team member"></select>
+    </div>
+  </div>
+  <nav>
+    <button id="tabAvail" class="on" onclick="showTab('avail')">Availability</button>
+    <button id="tabLog" onclick="showTab('log')">Log work</button>
+    <button id="tabTasks" onclick="showTab('tasks')">Pending tasks</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= SIGN IN ================= -->
+  <section id="pageLogin" class="hidden">
+    <div class="card login">
+      <h2>Sign in to ERK Team</h2>
+      <div id="lgStep1">
+        <p class="sub">Enter the email the admin added for you in the ERK team sheet. We’ll email you a 6-digit code.</p>
+        <label class="f">Email<input type="email" id="lgEmail" autocomplete="email" inputmode="email" placeholder="you@gmail.com"></label>
+        <div class="row" style="margin-top:14px"><button class="b navy" id="lgSend" onclick="sendCode()">Send code</button></div>
+      </div>
+      <div id="lgStep2" class="hidden">
+        <p class="sub" id="lgSent"></p>
+        <label class="f">6-digit code<input id="lgCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"></label>
+        <div class="row" style="margin-top:14px">
+          <button class="b navy" id="lgGo" onclick="checkCode()">Sign in</button>
+          <button class="b ghost" onclick="sendCode(true)">Resend code</button>
+          <button class="b ghost" onclick="lgBack()">Use another email</button>
+        </div>
+      </div>
+      <p class="lgerr" id="lgErr"></p>
+      <p class="sub" style="margin-top:14px">You stay signed in on this device. No Google permission is needed.</p>
+    </div>
+  </section>
+
+  <!-- ================= AVAILABILITY ================= -->
+  <section id="pageAvail">
+    <div class="datebar">
+      <span class="label" id="dateLabel">—</span>
+      <button class="b ghost" onclick="shiftDate(-1)" aria-label="Previous day">‹</button>
+      <input type="date" id="date">
+      <button class="b ghost" onclick="shiftDate(1)" aria-label="Next day">›</button>
+      <span class="seg"><button id="segToday" onclick="setDate(boot.today)">Today</button><button id="segTom" onclick="setDate(addDays(boot.today,1))">Tomorrow</button></span>
+      <span class="spacer"></span>
+      <button class="b" onclick="loadDay()">↻ Refresh</button>
+    </div>
+
+    <div class="card">
+      <div class="row"><h2>Your availability</h2><span id="myStatus" class="status st-none">Not posted</span></div>
+      <p class="sub">Tap the half-hour slots you're free (drag across to select several). Tap again to clear.</p>
+      <div class="row">
+        <button class="chip" onclick="quick(9*60,13*60)">Morning 09–13</button>
+        <button class="chip" onclick="quick(14*60,18*60)">Afternoon 14–18</button>
+        <button class="chip" onclick="quick(18*60,22*60)">Evening 18–22</button>
+        <button class="chip" onclick="quick(9*60,18*60)">Full day 09–18</button>
+        <button class="chip" onclick="clearSel()">Clear</button>
+      </div>
+      <div id="slots" class="slots"></div>
+      <div class="addrange">Or add a range: <select id="rFrom"></select> to <select id="rTo"></select>
+        <button class="chip" onclick="addRange()">+ Add</button></div>
+      <p class="summary" id="summary"></p>
+      <div class="row">
+        <input id="notes" placeholder="Note (optional) – e.g. Free for calls only" style="flex:1;min-width:200px" maxlength="300">
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="b pri" id="btnSave" onclick="save()">Save availability</button>
+        <button class="b warn" onclick="notAvailable()">Not available this day</button>
+        <span class="spacer"></span>
+        <button class="b ghost hidden" id="btnRemove" onclick="removePosting()">Remove my posting</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row"><h2 id="teamTitle">Team availability</h2><span class="spacer"></span><span class="sub" id="postedCount" style="margin:0"></span></div>
+      <p class="sub">Each member's free time, 08:00–23:00, in half-hour blocks.</p>
+      <div class="row" style="margin:-4px 0 12px"><button class="b sm navy" onclick="openMeet(-1)">📅 Schedule a meeting</button><span class="sub" style="margin:0">at any time</span></div>
+      <div id="freeNow" class="freenow hidden"></div>
+      <div id="meetList" class="meets hidden"></div>
+      <div id="best" class="best hidden"></div>
+      <div class="tablewrap"><table class="team" id="team"></table></div>
+      <div class="legend">
+        <span><i style="background:var(--free)"></i>Free</span>
+        <span><i style="background:var(--partc)"></i>Free part of the slot</span>
+        <span><i style="background:repeating-linear-gradient(135deg,var(--noA) 0 3px,var(--noB) 3px 6px)"></i>Not available</span>
+        <span><i style="background:var(--card);border:1px solid var(--line)"></i>Busy / not posted</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOG WORK ================= -->
+  <section id="pageLog" class="hidden">
+    <div class="twocol">
+      <div class="card">
+        <h2>Log work</h2>
+        <p class="sub">Saved straight into your tab in the ERK Work Hours Tracker.</p>
+        <div class="grid2">
+          <label class="f">Date<input type="date" id="lDate"></label>
+          <label class="f">Project<input id="lProject" list="projList" placeholder="e.g. Website Revamp"></label>
+          <label class="f span2">Task / work description<textarea id="lTask" rows="2" placeholder="What did you work on?"></textarea></label>
+        </div>
+        <div class="grid3" style="margin-top:12px">
+          <label class="f">Start<input type="time" id="lStart" step="300"></label>
+          <label class="f">End<input type="time" id="lEnd" step="300"></label>
+          <div class="f" style="font-size:12px;font-weight:600;color:var(--muted)">Hours<span class="hrs" id="lHrs">–</span></div>
+        </div>
+        <div class="grid2" style="margin-top:12px">
+          <label class="f">Category<select id="lCat"></select></label>
+          <label class="f">Status<select id="lStatus"></select></label>
+          <label class="f span2">Pending task (optional)<select id="lPending"></select></label>
+          <label class="f span2">Remarks<input id="lRemarks" placeholder="Optional"></label>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="b navy" onclick="submitLog()">Save entry</button>
+          <button class="b ghost" onclick="resetLog()">Clear</button>
+        </div>
+        <datalist id="projList"></datalist>
+      </div>
+
+      <div class="card">
+        <h2>Your recent entries</h2>
+        <div class="stats">
+          <div class="stat"><b id="sToday">–</b><span>hours today</span></div>
+          <div class="stat"><b id="sWeek">–</b><span>hours, last 7 days</span></div>
+        </div>
+        <ul class="logs" id="logs"><li class="empty">Loading…</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PENDING TASKS ================= -->
+  <section id="pageTasks" class="hidden">
+    <div class="twocol">
+      <div class="card">
+        <h2>Assigned to you</h2>
+        <p class="sub">Open tasks from Pending Works. Tap “Log time” to log hours against a task.</p>
+        <div class="stats">
+          <div class="stat"><b id="tCount">–</b><span>open tasks</span></div>
+          <div class="stat"><b id="tLeft">–</b><span>estimated hours left</span></div>
+        </div>
+        <ul class="logs" id="myTasks"><li class="empty">Loading…</li></ul>
+      </div>
+      <div class="card">
+        <h2>Other open tasks</h2>
+        <p class="sub">Everything else still open in the team, including unassigned tasks.</p>
+        <ul class="logs" id="otherTasks"><li class="empty">Loading…</li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="meetModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mTitle" onclick="if(event.target===this)closeMeet()">
+  <div class="mbox">
+    <div id="mForm">
+      <h2 id="mTitle">Schedule a Zoho Meeting</h2>
+      <p class="sub" id="mSub"></p>
+      <div class="grid2">
+        <label class="f span2">Topic<input id="mTopic" maxlength="200" placeholder="e.g. Weekly team sync"></label>
+        <label class="f">Start<select id="mStart"></select></label>
+        <label class="f">Duration<select id="mDur"><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour</option><option value="90">1 h 30 min</option><option value="120">2 hours</option></select></label>
+        <label class="f span2">Agenda (optional)<textarea id="mAgenda" rows="2" placeholder="Points to discuss"></textarea></label>
+      </div>
+      <div style="margin-top:12px">
+        <div style="font-size:12px;font-weight:600;color:var(--muted)">Attendees <span style="font-weight:400">· green = free for the whole meeting</span></div>
+        <div class="att" id="mAtt"></div>
+        <p class="sub" id="mNote" style="margin:8px 0 0"></p>
+        <div id="mClash" class="clash hidden"></div>
+      </div>
+      <div class="row" style="margin-top:16px;justify-content:flex-end">
+        <button class="b ghost" onclick="closeMeet()">Cancel</button>
+        <button class="b pri" id="mGo" onclick="createMeet()">Create Zoho Meeting</button>
+      </div>
+    </div>
+    <div id="mDone" class="mres hidden"></div>
+  </div>
+</div>
+<div id="toast"></div>
+<div class="busy" id="busy"><div class="spin"></div></div>
+
+<script>
+var boot = null, day = null, sel = new Set(), dirty = false, curDate = null, SLOTS = [], lastLogs = null;
+
+/* ---------- utils ---------- */
+var TOKEN = null;
+var API_URL = 'https://script.google.com/macros/s/AKfycbzhJbHrl_I1bCA7QFreUyzTtjWR0Y_y-MOQUzhhglH2Egsd9GYeTjBhiE9DyJDTY7TgSA/exec';
+function raw(fn){
+  var args = Array.prototype.slice.call(arguments, 1);
+  if (window.google && google.script && google.script.run) {   // opened from the Google link
+    return new Promise(function(res, rej){
+      google.script.run.withSuccessHandler(res).withFailureHandler(function(e){ rej(e); })[fn].apply(null, args);
+    });
+  }
+  // opened from the website: talk to the script over HTTPS
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+    .catch(function(){ throw new Error('Could not reach the server. Check your internet connection and try again.'); })
+    .then(function(r){ return r.json().catch(function(){ throw new Error('The server sent an unexpected reply. Please try again.'); }); })
+    .then(function(j){ if (!j.ok) throw new Error(j.error); return j.result; });
+}
+function call(fn){
+  var args = Array.prototype.slice.call(arguments, 1);
+  return raw('api', TOKEN, fn, args).catch(function(e){
+    if (/AUTH: /.test(errMsg(e))) { busy(false); showLogin(errMsg(e).replace(/^.*AUTH: /, '').replace(/^Please sign in\.?$/, 'Please sign in again.')); }
+    throw e;
+  });
+}
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function hhmm(m){ return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2); }
+function addDays(ds, n){ var p = ds.split('-').map(Number); return new Date(Date.UTC(p[0], p[1]-1, p[2]+n)).toISOString().slice(0,10); }
+function niceDate(ds, opt){ var p = ds.split('-').map(Number);
+  return new Date(Date.UTC(p[0], p[1]-1, p[2])).toLocaleDateString('en-GB', Object.assign({timeZone:'UTC', weekday:'short', day:'2-digit', month:'short'}, opt||{})); }
+function fmtH(h){ return (Math.round(h*10)/10).toString().replace(/\.0$/, '') + ' h'; }
+var toastT;
+function toast(msg, err){ var t = $('toast'); t.textContent = msg; t.className = 'show' + (err ? ' err' : ''); clearTimeout(toastT); toastT = setTimeout(function(){ t.className = ''; }, err ? 6000 : 4500); }
+function busy(on){ $('busy').className = 'busy' + (on ? ' show' : ''); }
+function errMsg(e){ return (e && e.message ? e.message : String(e)).replace(/^Exception:\s*/, ''); }
+function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+function me(){ return $('member').value; }
+function windowsFromSel(){
+  var out = [], cur = null;
+  SLOTS.forEach(function(s, i){
+    if (sel.has(i)) { if (cur && cur[1] === s) cur[1] = s + 30; else { cur = [s, s+30]; out.push(cur); } }
+    else cur = null;
+  });
+  return out;
+}
+function overlap(w, s){ return Math.max(0, Math.min(w[1], s+30) - Math.max(w[0], s)); }
+
+/* ---------- boot ---------- */
+function init(){
+  TOKEN = store('erk_token');
+  if (!TOKEN) { showLogin(''); return; }
+  start();
+}
+function start(){
+  showApp();
+  busy(true); SLOTS = [];
+  call('getBootstrap').then(function(b){
+    boot = b;
+    for (var m = b.dayStart; m < b.dayEnd; m += 30) SLOTS.push(m);
+    var ms = $('member');   // identity comes from the Google sign-in (server side); no name picker
+    ms.innerHTML = '<option>' + esc(b.me) + '</option>'; ms.value = b.me;
+    buildSlots(); buildRangeSelects(); buildLogForm();
+    $('date').onchange = function(){ if ($('date').value) setDate($('date').value); };
+    greet();
+    setDate(b.today);
+    loadLogs();
+  }).catch(function(e){
+    busy(false);
+    var m = errMsg(e);
+    if (/AUTH: /.test(m)) return;   // sign-in screen already shown
+    toast('Could not load the team sheet: ' + m, true);
+  });
+}
+function greet(){ $('hello').textContent = me() ? 'Hi ' + me() + ' 👋' : 'Availability & work log'; }
+
+/* ---------- sign in (emailed code) ---------- */
+var lgEmailV = '';
+function showLogin(msg){
+  try { localStorage.removeItem('erk_token'); } catch(e){}
+  TOKEN = null;
+  ['pageAvail','pageLog','pageTasks'].forEach(function(id){ $(id).classList.add('hidden'); });
+  document.querySelector('nav').classList.add('hidden'); $('soLink').classList.add('hidden');
+  $('member').innerHTML = ''; $('hello').textContent = 'Availability & work log';
+  $('pageLogin').classList.remove('hidden');
+  $('lgStep1').classList.remove('hidden'); $('lgStep2').classList.add('hidden');
+  $('lgEmail').value = store('erk_email') || '';
+  $('lgErr').textContent = msg || '';
+  setTimeout(function(){ $('lgEmail').focus(); }, 50);
+}
+function showApp(){
+  $('pageLogin').classList.add('hidden');
+  document.querySelector('nav').classList.remove('hidden'); $('soLink').classList.remove('hidden');
+  showTab('avail');
+}
+function sendCode(again){
+  var e = (again ? lgEmailV : $('lgEmail').value).trim().toLowerCase();
+  $('lgErr').textContent = '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { $('lgErr').textContent = 'Please enter a valid email address.'; return; }
+  busy(true);
+  raw('requestCode', e).then(function(r){
+    busy(false); lgEmailV = e; store('erk_email', e);
+    $('lgSent').textContent = 'Hi ' + r.name + '! We sent a 6-digit code to ' + e + '. It is valid for 10 minutes (check Spam if you don’t see it).';
+    $('lgStep1').classList.add('hidden'); $('lgStep2').classList.remove('hidden');
+    $('lgCode').value = ''; setTimeout(function(){ $('lgCode').focus(); }, 50);
+    if (again) toast('A new code is on its way.');
+  }).catch(function(err){ busy(false); $('lgErr').textContent = errMsg(err); });
+}
+function checkCode(){
+  var c = $('lgCode').value.replace(/\D/g, '');
+  $('lgErr').textContent = '';
+  if (c.length !== 6) { $('lgErr').textContent = 'Please enter the 6-digit code from the email.'; return; }
+  busy(true);
+  raw('verifyCode', lgEmailV, c).then(function(r){
+    busy(false); TOKEN = r.token; store('erk_token', r.token);
+    start();
+  }).catch(function(err){ busy(false); $('lgErr').textContent = errMsg(err); $('lgCode').select(); });
+}
+function lgBack(){ $('lgErr').textContent = ''; $('lgStep2').classList.add('hidden'); $('lgStep1').classList.remove('hidden'); $('lgEmail').focus(); }
+function doSignOut(){
+  if (!confirm('Sign out of the ERK Team app on this device?')) return;
+  var t = TOKEN; raw('signOut', t).catch(function(){});
+  showLogin('You have signed out.');
+}
+
+/* ---------- tabs ---------- */
+function showTab(t){
+  $('pageAvail').classList.toggle('hidden', t !== 'avail');
+  $('pageLog').classList.toggle('hidden', t !== 'log');
+  $('tabAvail').classList.toggle('on', t === 'avail');
+  $('tabLog').classList.toggle('on', t === 'log');
+  $('pageTasks').classList.toggle('hidden', t !== 'tasks');
+  $('tabTasks').classList.toggle('on', t === 'tasks');
+  window.scrollTo(0, 0);
+}
+
+/* ---------- availability ---------- */
+function setDate(ds){
+  if (dirty && !confirm('You have unsaved availability changes. Discard them?')) { $('date').value = curDate; return; }
+  curDate = ds; $('date').value = ds;
+  $('dateLabel').textContent = niceDate(ds, {year:'numeric'});
+  $('segToday').classList.toggle('on', ds === boot.today);
+  $('segTom').classList.toggle('on', ds === addDays(boot.today, 1));
+  loadDay();
+}
+function shiftDate(n){ setDate(addDays(curDate, n)); }
+function loadDay(){
+  busy(true);
+  call('getDay', curDate).then(function(d){ busy(false); day = d; dirty = false; applyMine(); renderTeam(); })
+    .catch(function(e){ busy(false); toast(errMsg(e), true); });
+}
+function buildSlots(){
+  var g = $('slots');
+  g.innerHTML = SLOTS.map(function(s, i){ return '<div class="slot'+(s%60===0?' hour':'')+'" data-i="'+i+'">'+hhmm(s)+'</div>'; }).join('');
+  var mode = null;
+  function apply(i){ if (mode) sel.add(i); else sel.delete(i); markSlot(i); changed(); }
+  g.addEventListener('pointerdown', function(e){
+    var c = e.target.closest('.slot'); if (!c) return;
+    if (!me()) { toast('Select your name at the top first.', true); return; }
+    var i = +c.dataset.i; mode = !sel.has(i); apply(i);
+  });
+  g.addEventListener('pointermove', function(e){
+    if (mode === null) return;
+    var el = document.elementFromPoint(e.clientX, e.clientY), c = el && el.closest ? el.closest('.slot') : null;
+    if (c) { var i = +c.dataset.i; if (sel.has(i) !== mode) apply(i); }
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ window.addEventListener(ev, function(){ mode = null; }); });
+}
+function markSlot(i){ var c = document.querySelector('.slot[data-i="'+i+'"]'); if (c) c.classList.toggle('on', sel.has(i)); }
+function paintSlots(){ SLOTS.forEach(function(_, i){ markSlot(i); }); }
+function buildRangeSelects(){
+  var opts = []; for (var m = boot.dayStart; m <= boot.dayEnd; m += 30) opts.push('<option value="'+m+'">'+hhmm(m)+'</option>');
+  $('rFrom').innerHTML = opts.slice(0, -1).join(''); $('rTo').innerHTML = opts.slice(1).join('');
+  $('rFrom').value = 9*60; $('rTo').value = 13*60;
+}
+function addRange(){ var f = +$('rFrom').value, t = +$('rTo').value; if (t <= f) { toast('"To" must be after "From".', true); return; } quick(f, t); }
+function quick(f, t){
+  if (!me()) { toast('Select your name at the top first.', true); return; }
+  SLOTS.forEach(function(s, i){ if (s >= f && s + 30 <= t) sel.add(i); }); paintSlots(); changed();
+}
+function clearSel(){ sel.clear(); paintSlots(); changed(); }
+function changed(){ dirty = true; summarize(); renderTeam(); }
+function summarize(){
+  var ws = windowsFromSel(), total = ws.reduce(function(a, w){ return a + w[1] - w[0]; }, 0) / 60;
+  $('summary').innerHTML = ws.length
+    ? 'You\'re free <b>' + fmtH(total) + '</b>: ' + ws.map(function(w){ return hhmm(w[0]) + '–' + hhmm(w[1]); }).join(', ')
+    : '<span style="color:var(--muted)">No time selected.</span>';
+  var mine = day && me() ? day.data[me()] : null, st = $('myStatus');
+  if (dirty) { st.className = 'status st-dirty'; st.textContent = 'Unsaved changes'; }
+  else if (mine && mine.notAvailable) { st.className = 'status st-no'; st.textContent = 'Not available'; }
+  else if (mine && mine.posted) { st.className = 'status st-free'; st.textContent = 'Posted'; }
+  else { st.className = 'status st-none'; st.textContent = me() ? 'Not posted' : 'Select your name'; }
+  $('btnRemove').classList.toggle('hidden', !(mine && mine.posted));
+  $('btnSave').textContent = mine && mine.posted && !mine.notAvailable ? 'Update availability' : 'Save availability';
+}
+function applyMine(){
+  sel.clear(); $('notes').value = '';
+  var mine = day && me() ? day.data[me()] : null;
+  if (mine && !mine.notAvailable) {
+    SLOTS.forEach(function(s, i){ if (mine.windows.some(function(w){ return overlap(w, s) >= 15; })) sel.add(i); });
+  }
+  if (mine && mine.notes.length) $('notes').value = mine.notes.filter(function(n){ return !/^not available today$/i.test(n); }).join('; ');
+  dirty = false; paintSlots(); summarize();
+}
+function thanks(){ return (me() ? me() + ', t' : 'T') + boot.thanks.slice(1); }
+function save(){
+  if (!me()) { toast('Select your name at the top first.', true); return; }
+  var ws = windowsFromSel();
+  if (!ws.length) { toast('Select at least one time slot, or tap "Not available this day".', true); return; }
+  busy(true);
+  call('saveAvailability', {member: me(), date: curDate, windows: ws, notes: $('notes').value})
+    .then(function(d){ busy(false); day = d; dirty = false; applyMine(); renderTeam(); toast(thanks()); })
+    .catch(function(e){ busy(false); toast(errMsg(e), true); });
+}
+function notAvailable(){
+  if (!me()) { toast('Select your name at the top first.', true); return; }
+  busy(true);
+  call('markNotAvailable', {member: me(), date: curDate, notes: $('notes').value})
+    .then(function(d){ busy(false); day = d; dirty = false; applyMine(); renderTeam(); toast(thanks()); })
+    .catch(function(e){ busy(false); toast(errMsg(e), true); });
+}
+function removePosting(){
+  if (!confirm('Remove your availability for ' + niceDate(curDate) + '?')) return;
+  busy(true);
+  call('saveAvailability', {member: me(), date: curDate, windows: [], notes: ''})
+    .then(function(d){ busy(false); day = d; dirty = false; applyMine(); renderTeam(); toast('Your posting for ' + niceDate(curDate) + ' was removed.'); })
+    .catch(function(e){ busy(false); toast(errMsg(e), true); });
+}
+function teamRows(){
+  // use the unsaved selection for "me" so the person sees the effect before saving
+  return day.members.map(function(m){
+    var d = day.data[m];
+    if (m === me() && dirty) return {name: m, windows: windowsFromSel(), notAvailable: false, posted: true, notes: d.notes, draft: true};
+    return {name: m, windows: d.windows, notAvailable: d.notAvailable, posted: d.posted, notes: d.notes};
+  });
+}
+function renderTeam(){
+  if (!day) return;
+  renderMeets();
+  var rows = teamRows(), isToday = curDate === boot.today, now = new Date(), nowMin = now.getHours()*60 + now.getMinutes();
+  $('teamTitle').textContent = 'Team availability · ' + niceDate(curDate);
+  var posted = rows.filter(function(r){ return r.posted; }).length;
+  $('postedCount').textContent = posted + ' of ' + rows.length + ' posted';
+  var h = '<thead><tr><th class="name">Member</th>';
+  SLOTS.forEach(function(s){ if (s % 60 === 0) h += '<th colspan="2">' + hhmm(s).slice(0,2) + '</th>'; });
+  h += '<th>Free</th></tr></thead><tbody>';
+  var counts = SLOTS.map(function(){ return 0; });
+  rows.forEach(function(r){
+    var total = r.windows.reduce(function(a, w){ return a + w[1] - w[0]; }, 0) / 60;
+    var cls = (r.notAvailable ? 'no ' : '') + (r.name === me() ? 'me' : '');
+    h += '<tr class="'+cls+'"><td class="name" title="'+esc(r.notes.join('; '))+'">' + esc(r.name) + '</td>';
+    SLOTS.forEach(function(s, i){
+      var f = r.notAvailable ? 0 : r.windows.reduce(function(a, w){ return a + overlap(w, s); }, 0);
+      if (f >= 30) counts[i]++;
+      var c = 'cell' + (s % 60 === 0 ? ' h' : '') + (f >= 30 ? ' full' : f > 0 ? ' part' : '') + (isToday && nowMin >= s && nowMin < s + 30 ? ' nowcol' : '');
+      h += '<td class="'+c+'" title="'+esc(r.name)+' · '+hhmm(s)+'–'+hhmm(s+30)+(f>=30?' · free':f>0?' · partly free':'')+'"></td>';
+    });
+    var tot = r.notAvailable ? '<span class="status st-no">Not available</span>'
+      : !r.posted ? '<span class="status st-none">Not posted</span>'
+      : '<span class="status '+(r.draft?'st-dirty':'st-free')+'">'+fmtH(total)+(r.draft?' *':'')+'</span>';
+    h += '<td class="tot">' + tot + '</td></tr>';
+  });
+  h += '<tr class="count"><td class="name" style="background:var(--head);color:var(--muted)">Free (of '+rows.length+')</td>';
+  SLOTS.forEach(function(s, i){ h += '<td class="'+(counts[i] === rows.length && rows.length ? 'all' : '')+'">' + (s % 60 === 0 || counts[i] ? (counts[i] || '') : '') + '</td>'; });
+  h += '<td></td></tr></tbody>';
+  $('team').innerHTML = h;
+
+  // free now
+  var fn = $('freeNow');
+  if (isToday && nowMin >= boot.dayStart && nowMin < boot.dayEnd) {
+    var free = rows.filter(function(r){ return !r.notAvailable && r.windows.some(function(w){ return nowMin >= w[0] && nowMin < w[1]; }); });
+    fn.innerHTML = '<strong>Free now (' + hhmm(nowMin) + '):</strong> ' +
+      (free.length ? free.map(function(r){ return '<span class="pill">' + esc(r.name) + '</span>'; }).join('') : '<span style="color:var(--muted)">nobody has posted free time for now</span>');
+    fn.classList.remove('hidden');
+  } else fn.classList.add('hidden');
+
+  // best common time
+  var max = Math.max.apply(null, counts), b = $('best');
+  if (max >= 2) {
+    var spans = [], st = null;
+    counts.forEach(function(c, i){ if (c === max) { if (st === null) st = i; } else if (st !== null) { spans.push([st, i]); st = null; } });
+    if (st !== null) spans.push([st, counts.length]);
+    bestSpans = spans.map(function(sp){ return [SLOTS[sp[0]], SLOTS[sp[1]-1] + 30]; });
+    b.innerHTML = '<strong>Best time to meet:</strong> ' + bestSpans.map(function(sp){ return hhmm(sp[0]) + '–' + hhmm(sp[1]); }).join(', ') +
+      ' <span style="color:var(--muted)">(' + (max === rows.length ? 'everyone' : max + ' of ' + rows.length) + ' free)</span>' +
+      '<div class="bestbtns">' + bestSpans.map(function(sp, i){ return '<button class="b sm navy" onclick="openMeet(' + i + ')">📅 Schedule ' + (bestSpans.length > 1 ? hhmm(sp[0]) + '–' + hhmm(sp[1]) : 'meeting at ' + hhmm(sp[0])) + '</button>'; }).join('') + '</div>' + bestNote();
+    b.classList.remove('hidden');
+  } else { bestSpans = []; b.classList.add('hidden'); }
+}
+
+/* ---------- log work ---------- */
+function buildLogForm(){
+  $('lCat').innerHTML = '<option value="">—</option>' + boot.categories.map(function(c){ return '<option>'+esc(c)+'</option>'; }).join('');
+  $('lStatus').innerHTML = '<option value="">—</option>' + boot.statuses.map(function(c){ return '<option>'+esc(c)+'</option>'; }).join('');
+  $('projList').innerHTML = boot.projects.map(function(p){ return '<option value="'+esc(p)+'">'; }).join('');
+  fillPending();
+  $('lDate').value = boot.today;
+  ['lStart','lEnd'].forEach(function(id){ $(id).oninput = calcHrs; });
+}
+function fillPending(){
+  var mine = boot.pending.filter(function(p){ return p.assigned === me(); }), other = boot.pending.filter(function(p){ return p.assigned !== me(); });
+  function opts(a){ return a.map(function(p){ return '<option value="'+esc(p.task)+'">'+esc(p.task)+(p.assigned && p.assigned !== me() ? ' · '+esc(p.assigned) : '')+'</option>'; }).join(''); }
+  $('lPending').innerHTML = '<option value="">— Not a pending task —</option>' +
+    (mine.length ? '<optgroup label="Assigned to you">'+opts(mine)+'</optgroup>' : '') +
+    (other.length ? '<optgroup label="Other open tasks">'+opts(other)+'</optgroup>' : '');
+  renderTasks(mine, other);
+}
+function taskItems(list, showWho){
+  var rank = {High:0, Medium:1, Low:2};
+  list = list.map(function(p, i){ return {p:p, i:i}; }).sort(function(a, b){
+    var ra = rank[a.p.priority] != null ? rank[a.p.priority] : 3, rb = rank[b.p.priority] != null ? rank[b.p.priority] : 3;
+    return ra - rb || (b.p.status === 'In Progress') - (a.p.status === 'In Progress') || a.i - b.i;
+  });
+  return list.map(function(x){
+    var p = x.p, idx = boot.pending.indexOf(p);
+    var left = p.left != null ? p.left : Math.max(0, p.est - p.logged);
+    var hrs = p.est ? fmtH(p.logged) + ' of ' + fmtH(p.est) + ' logged' + (p.logged > p.est ? ' · over estimate' : ' · ' + fmtH(left) + ' left') : (p.logged ? fmtH(p.logged) + ' logged' : '');
+    var pct = p.est ? Math.min(100, Math.round(p.logged / p.est * 100)) : 0;
+    var who = showWho ? (p.assigned || 'Unassigned') : '';
+    return '<li class="ptask"><div class="lt"><div class="t">' + esc(p.task) + '</div>' +
+      '<div class="m">' + (p.priority ? '<span class="prio ' + esc(p.priority) + '">' + esc(p.priority) + '</span> ' : '') +
+      [who, p.project, p.status || 'Not Started', hrs].filter(Boolean).map(esc).join(' · ') + '</div>' +
+      (p.est ? '<div class="pbar' + (p.logged > p.est ? ' over' : '') + '"><i style="width:' + pct + '%"></i></div>' : '') + '</div>' +
+      '<button class="b sm" onclick="logFor(' + idx + ')">Log time</button></li>';
+  }).join('');
+}
+function renderTasks(mine, other){
+  $('myTasks').innerHTML = mine.length ? taskItems(mine, false) : '<li class="empty">No open tasks assigned to you. 🎉</li>';
+  $('otherTasks').innerHTML = other.length ? taskItems(other, true) : '<li class="empty">No other open tasks.</li>';
+  var left = mine.reduce(function(t, p){ return t + (p.left != null ? p.left : Math.max(0, p.est - p.logged)); }, 0);
+  $('tCount').textContent = mine.length; $('tLeft').textContent = fmtH(left);
+  $('tabTasks').textContent = 'Pending tasks' + (mine.length ? ' (' + mine.length + ')' : '');
+}
+function logFor(i){
+  var p = boot.pending[i]; if (!p) return;
+  $('lPending').value = p.task;
+  if (p.project && !$('lProject').value.trim()) $('lProject').value = p.project;
+  if (p.category && boot.categories.indexOf(p.category) >= 0 && !$('lCat').value) $('lCat').value = p.category;
+  if (!$('lStatus').value && boot.statuses.indexOf('In Progress') >= 0) $('lStatus').value = 'In Progress';
+  showTab('log');
+  setTimeout(function(){ $('lTask').focus({preventScroll:true}); }, 100);
+  toast('Logging time for “' + p.task + '”');
+}
+function tmin(v){ if (!v) return null; var p = v.split(':'); return (+p[0])*60 + (+p[1]); }
+function calcHrs(){
+  var s = tmin($('lStart').value), e = tmin($('lEnd').value);
+  if (s === null || e === null || s === e) { $('lHrs').textContent = '–'; return; }
+  var d = (e - s + 1440) % 1440; $('lHrs').textContent = fmtH(d/60) + (e < s ? ' (overnight)' : '');
+}
+function resetLog(){
+  ['lProject','lTask','lStart','lEnd','lRemarks'].forEach(function(id){ $(id).value = ''; });
+  $('lCat').value = ''; $('lStatus').value = ''; $('lPending').value = ''; $('lDate').value = boot.today; calcHrs();
+}
+function submitLog(){
+  if (!me()) { toast('Select your name at the top first.', true); return; }
+  var s = tmin($('lStart').value), e = tmin($('lEnd').value);
+  if (!$('lTask').value.trim()) { toast('Please describe the task.', true); $('lTask').focus(); return; }
+  if (s === null || e === null) { toast('Please enter start and end times.', true); return; }
+  if (s === e) { toast('Start and end time are the same.', true); return; }
+  busy(true);
+  call('logWork', {member: me(), date: $('lDate').value, project: $('lProject').value, task: $('lTask').value,
+    category: $('lCat').value, start: s, end: e, status: $('lStatus').value, pending: $('lPending').value, remarks: $('lRemarks').value})
+    .then(function(r){
+      busy(false); renderLogs(r);
+      var pt = $('lPending').value;
+      if (pt) boot.pending.forEach(function(p){ if (p.task === pt) { var h = ((e - s + 1440) % 1440) / 60; p.logged += h; if (p.left != null) p.left = Math.max(0, p.left - h); } });
+      var p = $('lProject').value.trim(); if (p && boot.projects.indexOf(p) < 0) { boot.projects.push(p); $('projList').innerHTML += '<option value="'+esc(p)+'">'; }
+      var keepDate = $('lDate').value, end = $('lEnd').value; resetLog(); $('lDate').value = keepDate; $('lStart').value = end; calcHrs(); fillPending();
+      toast('Saved to your work log, ' + me() + '. Thank you! 🙏');
+    })
+    .catch(function(err){ busy(false); toast(errMsg(err), true); });
+}
+function loadLogs(){
+  fillPending();
+  if (!me()) { $('logs').innerHTML = '<li class="empty">Select your name to see your entries.</li>'; $('sToday').textContent = $('sWeek').textContent = '–'; return; }
+  $('logs').innerHTML = '<li class="empty">Loading…</li>';
+  call('getRecentLogs', me()).then(renderLogs).catch(function(e){ $('logs').innerHTML = '<li class="empty">'+esc(errMsg(e))+'</li>'; });
+}
+function renderLogs(r){
+  if (r.member !== me()) return;
+  $('sToday').textContent = fmtH(r.todayHrs); $('sWeek').textContent = fmtH(r.weekHrs);
+  $('logs').innerHTML = r.items.length ? r.items.map(function(it){
+    return '<li><div class="ld"><b>'+(it.date ? esc(niceDate(it.date, {weekday:undefined})) : '—')+'</b>'+esc(it.start)+'–'+esc(it.end)+'</div>' +
+      '<div class="lt"><div class="t">'+esc(it.task)+'</div><div class="m">'+[it.project, it.category, it.status, it.pending ? '↳ '+it.pending : ''].filter(Boolean).map(esc).join(' · ')+'</div></div>' +
+      '<div class="lh">'+fmtH(it.hours)+'</div></li>';
+  }).join('') : '<li class="empty">No entries yet.</li>';
+}
+
+/* ---------- Zoho meeting ---------- */
+var bestSpans = [];
+function freeFor(r, a, b){
+  if (r.notAvailable) return false;
+  var got = r.windows.reduce(function(t, w){ return t + Math.max(0, Math.min(w[1], b) - Math.max(w[0], a)); }, 0);
+  return got >= b - a;
+}
+function checkedMap(){ var m = {}; document.querySelectorAll('#mAtt input').forEach(function(c){ m[c.value] = c.checked; }); return m; }
+function renderAtt(keep){
+  var a = +$('mStart').value, b = a + (+$('mDur').value);
+  $('mAtt').innerHTML = teamRows().map(function(r){
+    var f = freeFor(r, a, b), chk = keep ? !!keep[r.name] : (f || r.name === me());
+    var noE = (boot.withEmail || []).indexOf(r.name) < 0;
+    return '<label class="' + (f ? 'free' : '') + '"><input type="checkbox" value="' + esc(r.name) + '"' + (chk ? ' checked' : '') + '>' +
+      esc(r.name) + (noE ? ' <small>(no email)</small>' : '') + '</label>';
+  }).join('');
+  attNote();
+  clashCheck();
+}
+function attNote(){
+  var m = checkedMap(), picked = Object.keys(m).filter(function(n){ return m[n]; });
+  var noE = picked.filter(function(n){ return (boot.withEmail || []).indexOf(n) < 0; });
+  $('mNote').textContent = picked.length + ' selected' + (noE.length ? ' · ' + noE.join(', ') + (noE.length > 1 ? ' have' : ' has') + ' no email in Team Setup, so no invite will be sent to them' : ' · each gets an email invite from Zoho');
+}
+function openMeet(i){
+  if (!day) return;
+  if (!boot.zohoReady) { toast('Zoho Meeting is not connected yet — the admin needs to finish the one-time Zoho setup.', true); return; }
+  var sp = i >= 0 ? bestSpans[i] : null, now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+  var start = sp ? sp[0] : (curDate === boot.today ? Math.ceil((nowMin + 1) / 30) * 30 : 10 * 60);
+  if (curDate === boot.today && start < nowMin) start = Math.ceil((nowMin + 1) / 30) * 30;
+  start = Math.min(Math.max(start, boot.dayStart), boot.dayEnd - 30);
+  $('mStart').innerHTML = SLOTS.map(function(s){ return '<option value="' + s + '"' + (s === start ? ' selected' : '') + '>' + hhmm(s) + '</option>'; }).join('');
+  var len = sp ? sp[1] - start : 30, dur = [120, 90, 60, 45, 30].filter(function(d){ return d <= len; })[0] || 30;
+  $('mDur').value = String(Math.min(dur, 60));
+  $('mSub').textContent = niceDate(curDate) + ' · created in Zoho Meeting; invites go out by email.';
+  $('mTopic').value = ''; $('mAgenda').value = '';
+  renderAtt(null);
+  $('mForm').classList.remove('hidden'); $('mDone').classList.add('hidden');
+  $('meetModal').classList.remove('hidden');
+  setTimeout(function(){ $('mTopic').focus(); }, 50);
+}
+function clashes(a, b){ return ((day && day.meetings) || []).filter(function(m){ return m.start < b && a < m.end; }); }
+function meetLabel(m){ return '"' + esc(m.topic) + '" ' + hhmm(m.start) + '–' + hhmm(m.end) + (m.by ? ' (by ' + esc(m.by) + ')' : ''); }
+function renderMeets(){
+  var ms = (day && day.meetings) || [], el = $('meetList');
+  if (!ms.length) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+  el.innerHTML = '<strong>📅 Meetings booked · ' + esc(niceDate(curDate)) + '</strong>' + ms.map(function(m){
+    return '<div class="meet"><span class="mt">' + hhmm(m.start) + '–' + hhmm(m.end) + '</span><span class="mtop">' + esc(m.topic) +
+      '<small>' + (m.by ? 'by ' + esc(m.by) : '') + (m.attendees ? (m.by ? ' · ' : '') + esc(m.attendees) : '') + '</small></span>' +
+      (/^https:\/\//.test(m.joinLink) ? '<a href="' + esc(m.joinLink) + '" target="_blank" rel="noopener">Join</a>' : '') + '</div>';
+  }).join('');
+  el.classList.remove('hidden');
+}
+function bestNote(){
+  var c = [];
+  bestSpans.forEach(function(sp){ clashes(sp[0], sp[1]).forEach(function(m){ if (c.indexOf(m) < 0) c.push(m); }); });
+  return c.length ? '<div class="sub" style="margin:8px 0 0;color:var(--amber)">Heads-up: already booked in this window — ' + c.map(meetLabel).join('; ') + '.</div>' : '';
+}
+function clashCheck(){
+  var a = +$('mStart').value, b = a + (+$('mDur').value), c = clashes(a, b), el = $('mClash');
+  if (!c.length) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+  var was = $('mForce') && $('mForce').checked;
+  el.innerHTML = '<strong>⚠ Time clash</strong> — already booked: ' + c.map(meetLabel).join('; ') + '.' +
+    '<label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-weight:600;cursor:pointer"><input type="checkbox" id="mForce"' + (was ? ' checked' : '') + '> Schedule anyway (separate meeting)</label>';
+  el.classList.remove('hidden');
+}
+function closeMeet(){ $('meetModal').classList.add('hidden'); }
+function createMeet(){
+  var m = checkedMap(), att = Object.keys(m).filter(function(n){ return m[n]; }), topic = $('mTopic').value.trim();
+  if (!topic) { toast('Please enter a topic.', true); $('mTopic').focus(); return; }
+  if (!att.length) { toast('Pick at least one attendee.', true); return; }
+  var force = !!($('mForce') && $('mForce').checked);
+  if (clashes(+$('mStart').value, +$('mStart').value + (+$('mDur').value)).length && !force) {
+    toast('That time clashes with a booked meeting — pick another time or tick "Schedule anyway".', true); return;
+  }
+  busy(true); $('mGo').disabled = true;
+  call('scheduleMeeting', { date: curDate, start: +$('mStart').value, duration: +$('mDur').value, topic: topic,
+    agenda: $('mAgenda').value.trim(), attendees: att, by: me(), force: force })
+    .then(function(r){ busy(false); $('mGo').disabled = false; meetDone(r); })
+    .catch(function(e){
+      busy(false); $('mGo').disabled = false; toast(errMsg(e), true);
+      if (/already booked/.test(errMsg(e))) call('getDay', curDate).then(function(d){ if (day && d.date === day.date) { day.meetings = d.meetings || []; renderTeam(); clashCheck(); } });
+    });
+}
+function meetDone(r){
+  if (day && r.date === curDate) {
+    (day.meetings = day.meetings || []).push({ start: r.start, end: r.end, topic: r.topic, by: me(), attendees: r.invited.concat(r.noEmail).join(', '), joinLink: r.joinLink });
+    day.meetings.sort(function(x, y){ return x.start - y.start; });
+    renderTeam();
+  }
+  var h = '<h2>✅ Meeting created</h2><p class="sub" style="margin-bottom:6px">' + esc(r.topic) + ' · ' + esc(niceDate(r.date)) + ', ' + hhmm(r.start) + '–' + hhmm(r.end) + '</p>';
+  if (r.joinLink) h += '<div class="linkbox"><input id="mLink" readonly value="' + esc(r.joinLink) + '"><button class="b sm" onclick="copyLink()">Copy</button>' +
+    '<a class="b sm" style="text-decoration:none;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-weight:600;color:var(--ink)" href="' + esc(r.joinLink) + '" target="_blank" rel="noopener">Open</a></div>';
+  if (r.invited.length) h += '<div style="font-size:14px"><strong>Invites sent to:</strong><ul>' + r.invited.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
+  if (r.noEmail.length) h += '<p class="sub" style="margin-top:8px;color:var(--amber)">No email in Team Setup for ' + esc(r.noEmail.join(', ')) + ' — share the link with them.</p>';
+  h += '<p class="sub" style="margin-top:8px">Also saved on the <b>Meetings</b> tab of the tracker. The host starts it from Zoho Meeting.</p>' +
+    '<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="b pri" onclick="closeMeet()">Done</button></div>';
+  $('mDone').innerHTML = h; $('mForm').classList.add('hidden'); $('mDone').classList.remove('hidden');
+  toast('Zoho Meeting created — invites sent.');
+}
+function copyLink(){
+  var i = $('mLink'); i.select();
+  (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(function(){ toast('Link copied.'); })
+    .catch(function(){ try { document.execCommand('copy'); toast('Link copied.'); } catch(e){ toast('Select the link and copy it.', true); } });
+}
+$('mStart').addEventListener('change', function(){ renderAtt(null); });
+$('mDur').addEventListener('change', function(){ renderAtt(null); });
+$('mAtt').addEventListener('change', attNote);
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('meetModal').classList.contains('hidden')) closeMeet(); });
+
+/* ---------- theme ---------- */
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  store('erk_theme', t);
+  document.querySelectorAll('.theme button').forEach(function(b){ var on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+}
+document.querySelectorAll('.theme button').forEach(function(b){ b.addEventListener('click', function(){ setTheme(b.getAttribute('data-t')); }); });
+setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+window.addEventListener('beforeunload', function(e){ if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+$('lgEmail').addEventListener('keydown', function(e){ if (e.key === 'Enter') sendCode(); });
+$('lgCode').addEventListener('keydown', function(e){ if (e.key === 'Enter') checkCode(); });
+$('lgCode').addEventListener('input', function(){ var v = this.value.replace(/\D/g, '').slice(0, 6); if (v !== this.value) this.value = v; if (v.length === 6) checkCode(); });
+init();
+</script>
+</body>
+</html>
